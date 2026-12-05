@@ -2,6 +2,8 @@
 
 Generate [GitHub Readme Stats Fast](https://github.com/pranesh-2005/github-readme-stats-fast) cards in your GitHub Actions workflow, commit them to your profile repository, and embed them directly from there.
 
+> **Use `@v1`.** It always points to the latest v1 release, so you get card fixes automatically. Exact tags such as `@v1.2` or `@v1.3` never change and keep the card code from the day they were released; if you pinned one, switch to `@v1`.
+
 ## Quick start
 
 ```yaml
@@ -22,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Generate stats card
-        uses: Pranesh-2005/github-readme-stats-fast-action@v1.3
+        uses: Pranesh-2005/github-readme-stats-fast-action@v1
         with:
           card: stats
           options: username=${{ github.repository_owner }}&show_icons=true
@@ -30,7 +32,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate top languages card
-        uses: Pranesh-2005/github-readme-stats-fast-action@v1.3
+        uses: Pranesh-2005/github-readme-stats-fast-action@v1
         with:
           card: top-langs
           options: username=${{ github.repository_owner }}&layout=compact&langs_count=6
@@ -38,7 +40,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate streak card
-        uses: Pranesh-2005/github-readme-stats-fast-action@v1.3
+        uses: Pranesh-2005/github-readme-stats-fast-action@v1
         with:
           card: streak
           options: username=${{ github.repository_owner }}&layout=compact
@@ -46,7 +48,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate pin card
-        uses: Pranesh-2005/github-readme-stats-fast-action@v1.3
+        uses: Pranesh-2005/github-readme-stats-fast-action@v1
         with:
           card: pin
           options: username=pranesh-2005&repo=github-readme-stats-fast
